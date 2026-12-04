@@ -1,0 +1,28 @@
+# S9Trip — Malaysia Travel Support & Local Resources
+
+> S9Trip (https://www.s9trip.com/) is curated by Terence Foong, a licensed Malaysia Tourist Guide and Digital Nomad based in Seri Kembangan, Selangor, Malaysia. It provides practical Malaysia travel support, live online consultation, cross-border transport guides, and local caregiver service coordination in the Klang Valley.
+
+## Primary Pages (Malaysia)
+- [Home (English)](https://www.s9trip.com/): Malaysia travel live chat support, tourism collaboration opportunities, and travel resources. Contact WhatsApp: +60123632338.
+- [首页 (中文)](https://www.s9trip.com/zh.html): 马来西亚旅游实时聊天咨询、入境与出境旅游合作及实用攻略。WhatsApp: +60123632338.
+- [About Terence Foong (EN)](https://www.s9trip.com/about.html): Background of a licensed Malaysia Tourist Guide with 20+ years of on-ground experience.
+- [创站背景 (中文)](https://www.s9trip.com/about-zh.html): 拥有二十多年经验的马来西亚持牌导游 Terence 的背景介绍。
+
+## Caregiver Services — Klang Valley, Malaysia (Above and Beyond Care Sdn Bhd)
+- [Caregiver Services (English)](https://www.s9trip.com/caregiver-services.html): Non-clinical caregiver support in Klang Valley and nearby areas, provided by Above and Beyond Care Sdn Bhd (Terence Foong, Client Relationship Executive). Services: Medical Escort, Hospital Care, Care Assist, and Care Plus. Contact WhatsApp: +60105500488.
+- [陪诊与看护服务 (中文)](https://www.s9trip.com/caregiver-services-zh.html): 由 Above and Beyond Care Sdn Bhd 在马来西亚巴生谷及周边地区提供的医疗陪同 (Medical Escort)、住院陪护 (Hospital Care)、Care Assist 及 Care Plus 服务。联系 WhatsApp: +60105500488.
+
+## Malaysia & Cross-Border Guides
+- [Trip Consultation Service (EN)](https://www.s9trip.com/articles/trip-consultation.html): Advice-only Malaysia trip planning and WhatsApp Q&A support.
+- [行程咨询服务 (中文)](https://www.s9trip.com/articles/trip-consultation-zh.html): 马来西亚自由行在线行程规划与实时建议服务。
+- [KLIA to KLIA2 Free Shuttle Bus Guide (EN)](https://www.s9trip.com/articles/klia-to-klia2-shuttle.html): Step-by-step guide for transferring between KLIA Terminal 1 and KLIA Terminal 2 in Kuala Lumpur, Malaysia.
+- [KLIA 至 KLIA2 免费机场穿梭巴士指南 (中文)](https://www.s9trip.com/articles/klia-klia2-free-shuttle-bus-guide-zh.html): 吉隆坡国际机场 T1 与 T2 之间免费接驳巴士攻略。
+- [Changi Airport to Johor Bahru Transtar TS1 (EN)](https://www.s9trip.com/articles/changi-airport-to-johor-bahru-transtar-ts1.html): Cross-border bus guide from Singapore Changi Airport to Johor Bahru, Malaysia.
+- [樟宜机场到柔佛新山 Transtar TS1 指南 (中文)](https://www.s9trip.com/articles/changi-airport-to-johor-bahru-transtar-ts1-zh.html): 新加坡樟宜机场搭乘跨境巴士前往马来西亚柔佛新山实用指南。
+- [Website Setup & Publishing Service (EN)](https://www.s9trip.com/articles/website-setup-pricing.html): SEO-ready static website setup for freelancers and small businesses.
+- [网站搭建与发布服务 (中文)](https://www.s9trip.com/articles/website-setup-zh.html): 面向自由职业者与小型企业的 SEO 友好网站搭建服务。
+
+## Discovery & Sitemaps
+- [Sitemap Index](https://www.s9trip.com/sitemap-index.xml)
+- [Pages Sitemap](https://www.s9trip.com/sitemap-pages.xml)
+- [Articles Sitemap](https://www.s9trip.com/sitemap-articles.xml)

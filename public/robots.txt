@@ -1,25 +1,57 @@
 User-agent: *
 Allow: /
 
-# Welcoming Googlebot specifically
 User-agent: Googlebot
 Allow: /
 
-# Welcoming AI Agents for crawling
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: GPTBot
 Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: CCBot
 Allow: /
+
 User-agent: Google-Extended
 Allow: /
+
 User-agent: anthropic-ai
 Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
-# Block system / non-content paths (optional but clean)
-Disallow: /assets/private/
-Disallow: /tmp/
+User-agent: PerplexityBot
+Allow: /
 
-# Sitemap index (MASTER)
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
 Sitemap: https://www.s9trip.com/sitemap-index.xml
+Sitemap: https://www.s9trip.com/sitemap-pages.xml
+Sitemap: https://www.s9trip.com/sitemap-articles.xml

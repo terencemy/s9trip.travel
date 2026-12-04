@@ -46,34 +46,62 @@ async function startServer() {
     });
   });
 
+  const isProd = process.env.NODE_ENV === 'production';
+  const distPath = __dirname.endsWith('dist') ? __dirname : path.resolve(__dirname, 'dist');
+  const publicDir = isProd ? distPath : path.resolve(__dirname, 'public');
+
+  // Serve robots.txt, llms.txt, and sitemaps explicitly with proper Content-Type
+  app.get('/robots.txt', (req, res) => {
+    const robotsPath = path.join(publicDir, 'robots.txt');
+    if (fs.existsSync(robotsPath)) {
+      res.type('text/plain; charset=utf-8');
+      res.sendFile(robotsPath);
+    } else {
+      res.type('text/plain; charset=utf-8').send('User-agent: *\nAllow: /\nSitemap: https://www.s9trip.com/sitemap-index.xml\n');
+    }
+  });
+
+  app.get('/llms.txt', (req, res) => {
+    const llmsPath = path.join(publicDir, 'llms.txt');
+    if (fs.existsSync(llmsPath)) {
+      res.type('text/plain; charset=utf-8');
+      res.sendFile(llmsPath);
+    } else {
+      res.status(404).send('Not Found');
+    }
+  });
+
+  ['/sitemap-index.xml', '/sitemap-pages.xml', '/sitemap-articles.xml'].forEach((sitemapRoute) => {
+    app.get(sitemapRoute, (req, res) => {
+      const filePath = path.join(publicDir, sitemapRoute.slice(1));
+      if (fs.existsSync(filePath)) {
+        res.type('application/xml; charset=utf-8');
+        res.sendFile(filePath);
+      } else {
+        res.status(404).send('Not Found');
+      }
+    });
+  });
+
   // Vite middleware for development
-  if (process.env.NODE_ENV !== 'production') {
+  if (!isProd) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'mpa',
     });
     app.use(vite.middlewares);
   } else {
     // In production, serve from dist
-    // If running from dist/server.js, __dirname is dist/
-    // If running from server.ts (dev/tsx), __dirname is root
-    const distPath = __dirname.endsWith('dist') ? __dirname : path.resolve(__dirname, 'dist');
-    
     console.log('Production mode: Serving static files from', distPath);
     
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath, {
-        extensions: ['html'], // Allow /zh to serve /zh.html
+        extensions: ['html'], // Allow /zh or /caregiver-services to serve .html
       }));
       
-      // Fallback for SPA-like behavior if needed, but prioritize index.html
+      // Return proper 404 for unknown URLs so search engines don't flag Soft 404s
       app.get('*', (req, res) => {
-        const indexPath = path.join(distPath, 'index.html');
-        if (fs.existsSync(indexPath)) {
-          res.sendFile(indexPath);
-        } else {
-          res.status(404).send('Not Found');
-        }
+        res.status(404).send('Not Found');
       });
     } else {
       const currentDir = process.cwd();

@@ -6,6 +6,16 @@
  */
 
 async function wakeUpServer() {
+  // Never block search engines or AI crawlers with a fullscreen wake-up overlay
+  if (
+    typeof navigator !== 'undefined' &&
+    /bot|crawl|spider|slurp|googlebot|google-inspectiontool|bingbot|duckduckbot|baiduspider|yandex|gptbot|oai-searchbot|claudebot|claude-web|anthropic-ai|ccbot|google-extended|lighthouse/i.test(
+      navigator.userAgent
+    )
+  ) {
+    return;
+  }
+
   // Check if we already have an overlay (to avoid duplicates)
   if (document.getElementById('server-wakeup-overlay')) return;
 

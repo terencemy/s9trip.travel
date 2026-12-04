@@ -3,73 +3,64 @@
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- ========================= -->
-  <!-- Homepage -->
-  <!-- ========================= -->
   <url>
     <loc>https://www.s9trip.com/</loc>
-    <lastmod>2026-03-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
-
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/" />
   </url>
 
-  <!-- ========================= -->
-  <!-- Chinese Homepage -->
-  <!-- ========================= -->
   <url>
     <loc>https://www.s9trip.com/zh.html</loc>
-    <lastmod>2026-03-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/zh.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/" />
   </url>
 
-  <!-- ========================= -->
-  <!-- About Page -->
-  <!-- ========================= -->
   <url>
     <loc>https://www.s9trip.com/about.html</loc>
-    <lastmod>2026-03-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/about.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/about-zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/about.html" />
   </url>
 
-  <!-- ========================= -->
-  <!-- About Page (Chinese) -->
-  <!-- ========================= -->
   <url>
     <loc>https://www.s9trip.com/about-zh.html</loc>
-    <lastmod>2026-03-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/about-zh.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/about.html" />
   </url>
 
-  <!-- ========================= -->
-  <!-- Operating Principles -->
-  <!-- ========================= -->
   <url>
-    <loc>https://www.s9trip.com/operating-principles.html</loc>
-    <lastmod>2026-03-09</lastmod>
+    <loc>https://www.s9trip.com/caregiver-services.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/caregiver-services.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/caregiver-services-zh.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/caregiver-services.html" />
+  </url>
 
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/operating-principles.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/operating-principles.html" />
+  <url>
+    <loc>https://www.s9trip.com/caregiver-services-zh.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/caregiver-services-zh.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/caregiver-services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/caregiver-services.html" />
   </url>
 
 </urlset>
