@@ -71,10 +71,12 @@
 }
 </script>
 
-<!-- Google Fonts -->
+<!-- Google Fonts (Lato) + HarmonyOS Sans SC -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/harmonyos-sans-sc-webfont-splitted@latest/dist/index.css" rel="stylesheet">
 
 <style>
 /* 完全共用英文版 CSS，保持品牌一致 */
@@ -84,16 +86,27 @@
   --gold:#c6a24b;
   --gold-soft:#e6d6a3;
   --bg:#f7f8fa;
-  --text:#1f2937;
+  --text:#333333;
+  --font-zh:"Lato","HarmonyOS Sans SC","HarmonyOS Sans SG","HarmonyOS Sans","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-family:var(--font-zh);
+  font-size:16px;
+  font-weight:400;
   background:var(--bg);
   color:var(--text);
-  line-height:1.75;
+  line-height:1.8;
 }
+section p{
+  font-size:16px;
+  font-weight:400;
+  line-height:1.8;
+  margin:0 0 14px;
+  color:var(--text);
+}
+section p:last-child{margin-bottom:0}
 .container{max-width:900px;margin:auto;padding:20px}
 header{
   background:linear-gradient(135deg,var(--navy-deep),var(--navy));
@@ -131,8 +144,8 @@ header::after{
   margin-bottom:.5rem;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
 }
-h1{font-family:"Playfair Display",serif;font-weight:500;font-size:1.9rem;margin:0 0 .4rem}
-header p{color:#e5e7eb;margin:0}
+h1{font-family:var(--font-zh);font-weight:600;font-size:1.9rem;margin:0 0 .4rem}
+header p{color:#e5e7eb;margin:0;font-size:16px;font-weight:400;line-height:1.8}
 section{
   background:#fff;
   padding:24px;
@@ -141,8 +154,8 @@ section{
   box-shadow:0 10px 30px rgba(0,0,0,.06);
 }
 h2{
-  font-family:"Playfair Display",serif;
-  font-weight:500;
+  font-family:var(--font-zh);
+  font-weight:600;
   color:var(--navy);
   font-size:1.25rem;
   border-left:4px solid var(--gold);
