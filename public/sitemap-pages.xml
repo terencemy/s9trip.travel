@@ -5,7 +5,7 @@
 
   <url>
     <loc>https://www.s9trip.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/" />
@@ -15,7 +15,7 @@
 
   <url>
     <loc>https://www.s9trip.com/zh.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/zh.html" />
@@ -25,7 +25,7 @@
 
   <url>
     <loc>https://www.s9trip.com/about.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/about.html" />
@@ -35,7 +35,7 @@
 
   <url>
     <loc>https://www.s9trip.com/about-zh.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/about-zh.html" />
@@ -45,9 +45,9 @@
 
   <url>
     <loc>https://www.s9trip.com/caregiver-services.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.50</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/caregiver-services.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/caregiver-services-zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/caregiver-services.html" />
@@ -55,9 +55,9 @@
 
   <url>
     <loc>https://www.s9trip.com/caregiver-services-zh.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.50</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.s9trip.com/caregiver-services-zh.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.s9trip.com/caregiver-services.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/caregiver-services.html" />

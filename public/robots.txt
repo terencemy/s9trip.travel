@@ -52,6 +52,15 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# AI Agent Knowledge Base
+# Summary: https://www.s9trip.com/llms.txt
+
 Sitemap: https://www.s9trip.com/sitemap-index.xml
 Sitemap: https://www.s9trip.com/sitemap-pages.xml
 Sitemap: https://www.s9trip.com/sitemap-articles.xml

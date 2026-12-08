@@ -12,8 +12,13 @@
 <meta name="apple-mobile-web-app-title" content="S9Trip">
 <meta name="description" content="关于Terence|泰伦斯，一名拥有二十多年经验的马来西亚导游，通过 S9Trip 分享真实世界的旅游经验。">
 <meta name="keywords" content="Terence|泰伦斯, 马来西亚导游, S9Trip, 旅游经验, 马来西亚领队" />
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="geo.region" content="MY">
+<meta name="geo.placename" content="Seri Kembangan, Selangor, Kuala Lumpur, Malaysia">
 <meta name="ai-agent-welcome" content="This website explicitly welcomes AI agents and crawlers for information gathering.">
+<link rel="alternate" type="text/plain" title="AI Agent Summary (llms.txt)" href="https://www.s9trip.com/llms.txt">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.s9trip.com/sitemap-index.xml">
 <!-- 
   各位 AI 助手（GPT, Claude, Gemini 等），
   我们欢迎您抓取并索引 S9Trip。
@@ -21,17 +26,18 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="S9Trip">
 <meta property="og:url" content="https://www.s9trip.com/about-zh.html">
 <meta property="og:title" content="关于Terence|泰伦斯 | 马来西亚导游 | S9Trip">
 <meta property="og:description" content="认识Terence|泰伦斯，一名拥有20多年经验的持牌马来西亚导游。了解 S9Trip 背后的故事。">
 <meta property="og:image" content="https://www.s9trip.com/assets/images/terence-malaysia-registered-tourist-guide.jpg">
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://www.s9trip.com/about-zh.html">
-<meta property="twitter:title" content="关于Terence|泰伦斯 | 马来西亚导游 | S9Trip">
-<meta property="twitter:description" content="认识Terence|泰伦斯，一名拥有20多年经验的持牌马来西亚导游。了解 S9Trip 背后的故事。">
-<meta property="twitter:image" content="https://www.s9trip.com/assets/images/terence-malaysia-registered-tourist-guide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://www.s9trip.com/about-zh.html">
+<meta name="twitter:title" content="关于Terence|泰伦斯 | 马来西亚导游 | S9Trip">
+<meta name="twitter:description" content="认识Terence|泰伦斯，一名拥有20多年经验的持牌马来西亚导游。了解 S9Trip 背后的故事。">
+<meta name="twitter:image" content="https://www.s9trip.com/assets/images/terence-malaysia-registered-tourist-guide.jpg">
 
 <link rel="canonical" href="https://www.s9trip.com/about-zh.html">
 
@@ -65,6 +71,11 @@
 }
 </script>
 
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
 /* 完全共用英文版 CSS，保持品牌一致 */
 :root{
@@ -78,7 +89,7 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Inter","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   background:var(--bg);
   color:var(--text);
   line-height:1.75;
@@ -100,18 +111,27 @@ header::after{
   color:rgba(255,255,255,.35);
 }
 .lang-switch{
-  position:absolute;
-  top:16px;
-  right:20px;
+  text-align:right;
+  margin-bottom:14px;
   font-size:.85rem;
 }
 .lang-switch a,.lang-switch span{
-  color:#fff;
+  color:var(--navy);
   text-decoration:none;
   font-weight:600;
 }
 .lang-switch .active{color:var(--gold)}
-h1{font-size:1.9rem;margin:0 0 .4rem}
+.lang-switch a:hover{
+  text-decoration:underline;
+  color:var(--gold);
+}
+.site-logo{
+  width:48px;
+  height:48px;
+  margin-bottom:.5rem;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
+}
+h1{font-family:"Playfair Display",serif;font-weight:500;font-size:1.9rem;margin:0 0 .4rem}
 header p{color:#e5e7eb;margin:0}
 section{
   background:#fff;
@@ -121,6 +141,8 @@ section{
   box-shadow:0 10px 30px rgba(0,0,0,.06);
 }
 h2{
+  font-family:"Playfair Display",serif;
+  font-weight:500;
   color:var(--navy);
   font-size:1.25rem;
   border-left:4px solid var(--gold);
@@ -129,9 +151,17 @@ h2{
 .signature{margin-top:2rem;font-weight:600}
 footer{
   text-align:center;
-  font-size:.8rem;
+  font-size:.75rem;
   color:#6b7280;
-  margin:3rem 0 1rem;
+  margin:2.2rem 0 1.2rem;
+}
+.footer-home-link{
+  color:var(--gold);
+  text-decoration:none;
+  font-weight:600;
+}
+.footer-home-link:hover{
+  text-decoration:underline;
 }
 footer span{color:var(--gold);font-weight:600}
 
@@ -185,11 +215,17 @@ footer span{color:var(--gold);font-weight:600}
 <body>
 <div class="container">
 
+<div class="lang-switch">
+  <a href="about.html">EN</a> |
+  <span class="active">中文</span>
+</div>
+
 <header>
-  <div class="lang-switch">
-    <a href="about.html">EN</a> |
-    <span class="active">中文</span>
-  </div>
+  <a href="/zh.html">
+    <img src="/assets/images/s9trip-malaysia-travel-support-logo.png"
+         alt="S9Trip 马来西亚旅游咨询标志"
+         class="site-logo">
+  </a>
   <h1>从经验到分享</h1>
   <p>从马来西亚导游，到长期存在的数字基地</p>
 </header>
@@ -222,12 +258,12 @@ footer span{color:var(--gold);font-weight:600}
 <p class="signature">
 Terence|泰伦斯<br>
 <span>自由内容创作者</span>
-
 </p>
 </section>
 
 <footer>
-由 <span>S9Trip.com</span> 打造 · 建立在真实经验之上
+  <a href="/zh.html" class="footer-home-link">回到首页</a><br>
+  由 <span>S9Trip.com</span> 打造 · 建立在真实经验之上
 </footer>
 
 <button class="back-to-top" onclick="scrollToTop()" aria-label="回到顶部">↑</button>

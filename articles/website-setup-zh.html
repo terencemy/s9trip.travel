@@ -8,8 +8,13 @@
   <title>网站搭建服务｜SEO 友好｜S9Trip</title>
 
   <meta name="description" content="为自由职业者与小型企业提供专业网站搭建服务。清晰价格、SEO友好结构、一次性费用、完全拥有，无月费。">
-  <meta name="robots" content="index, follow">
-<meta name="ai-agent-welcome" content="This website explicitly welcomes AI agents and crawlers for information gathering.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="geo.region" content="MY">
+  <meta name="geo.placename" content="Seri Kembangan, Selangor, Kuala Lumpur, Malaysia">
+  <meta name="ai-agent-welcome" content="This website explicitly welcomes AI agents and crawlers for information gathering.">
+  <link rel="alternate" type="text/plain" title="AI Agent Summary (llms.txt)" href="https://www.s9trip.com/llms.txt">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.s9trip.com/sitemap-index.xml">
 
   <!-- hreflang -->
   <link rel="canonical" href="https://www.s9trip.com/articles/website-setup-zh.html">
@@ -18,12 +23,42 @@
   <link rel="alternate" hreflang="x-default" href="https://www.s9trip.com/articles/website-setup-pricing.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="网站搭建服务｜SEO友好网站">
-  <meta property="og:description" content="快速、简洁、SEO友好的网站结构，完全拥有，无平台绑定。">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="S9Trip">
+  <meta property="og:url" content="https://www.s9trip.com/articles/website-setup-zh.html">
+  <meta property="og:title" content="网站搭建与发布服务｜SEO友好网站｜S9Trip">
+  <meta property="og:description" content="快速、简洁、SEO友好的网站结构，完全拥有，无平台绑定。">
+  <meta property="og:image" content="https://www.s9trip.com/assets/images/s9trip-malaysia-travel-support-logo.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="网站搭建与发布服务｜SEO友好网站｜S9Trip">
+  <meta name="twitter:description" content="快速、简洁、SEO友好的网站结构，完全拥有，无平台绑定。">
+  <meta name="twitter:image" content="https://www.s9trip.com/assets/images/s9trip-malaysia-travel-support-logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "网站搭建与发布服务",
+    "provider": {
+      "@type": "Person",
+      "name": "Terence|泰伦斯",
+      "url": "https://www.s9trip.com/about-zh.html"
+    },
+    "serviceType": "SEO友好静态网站搭建",
+    "url": "https://www.s9trip.com/articles/website-setup-zh.html",
+    "description": "面向自由职业者与小型企业的 SEO 友好网站搭建服务，一次性费用，完全拥有网站。"
+  }
+  </script>
 
   <!-- Stripe Buy Button -->
   <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Malaysia Airlines Navy & Gold Style -->
   <style>
@@ -39,8 +74,7 @@
 
     body{
       margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
-      "PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;
+      font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       color:var(--text);
       background:var(--bg);
       line-height:1.8;
@@ -80,6 +114,8 @@
     }
 
     header h1{
+      font-family:"Playfair Display",serif;
+      font-weight:500;
       margin:0 0 .5rem;
       font-size:2.2rem;
       letter-spacing:.5px;
@@ -99,6 +135,8 @@
     section{ margin-bottom:3.5rem; }
 
     h2{
+      font-family:"Playfair Display",serif;
+      font-weight:500;
       font-size:1.6rem;
       color:var(--navy);
       margin-bottom:1rem;
