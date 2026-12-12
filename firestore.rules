@@ -1,8 +1,60 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
     match /{document=**} {
       allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // 3. CaregiverReview Validation Blueprint
+    function isValidCaregiverReview(data) {
+      return data.keys().hasAll([
+          'reviewerName',
+          'serviceType',
+          'rating',
+          'comment',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'reviewerName',
+          'serviceType',
+          'rating',
+          'comment',
+          'createdAt'
+        ]) &&
+        data.reviewerName is string &&
+        data.reviewerName.size() >= 2 &&
+        data.reviewerName.size() <= 60 &&
+        data.serviceType is string &&
+        data.serviceType in ['Medical Escort', 'Hospital Care', 'Care Assist', 'Care Plus'] &&
+        data.rating is int &&
+        data.rating >= 1 &&
+        data.rating <= 5 &&
+        data.comment is string &&
+        data.comment.size() >= 5 &&
+        data.comment.size() <= 500 &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Public Caregiver Reviews (No PII stored; strictly validated create, immutable once posted)
+    match /caregiver_reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if resource.data.createdAt > timestamp.date(2020, 1, 1);
+
+      allow create: if isValidId(reviewId) &&
+        isValidCaregiverReview(incoming()) &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
     }
   }
 }

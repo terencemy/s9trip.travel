@@ -287,6 +287,49 @@
       text-decoration: underline;
     }
 
+    /* ===== Client Reviews ===== */
+    .reviews-copy {
+      flex: 1 1 280px;
+    }
+
+    .reviews-copy p {
+      margin: 0;
+    }
+
+    /* ===== Social Media ===== */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      background: var(--navy);
+      color: var(--gold);
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(10,29,55,0.14);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
     @media (max-width: 600px) {
       header {
         padding: 28px 22px;
@@ -342,6 +385,21 @@
     <p class="service-desc">Extended, higher-level caregiving support tailored for intensive recovery and family peace of mind.</p>
   </section>
 
+  <section id="reviews-section" aria-labelledby="reviews-heading">
+    <h2 id="reviews-heading">Client Reviews</h2>
+    <div class="contact-row">
+      <div class="reviews-copy">
+        <p>Read verified client feedback or share your experience with Above and Beyond Care Sdn Bhd on Google.</p>
+      </div>
+      <a class="wa-inline-btn"
+         href="https://share.google/HgqBBIdsLTx0CoUa4"
+         target="_blank"
+         rel="noopener noreferrer">
+        Google Reviews
+      </a>
+    </div>
+  </section>
+
   <section>
     <h2>Contact &amp; Enquiries</h2>
     <div class="contact-row">
@@ -355,7 +413,47 @@
          href="https://wa.me/60105500488?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Caregiver%20Services%20(Medical%20Escort%20%2F%20Hospital%20Care%20%2F%20Care%20Assist%20%2F%20Care%20Plus)."
          target="_blank"
          rel="noopener">
-        WhatsApp <span>+60105500488</span>
+        WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section id="social-media" aria-labelledby="social-heading">
+    <h2 id="social-heading">Social Media</h2>
+    <p>Follow updates, caregiving stories, and service sharing on our social channels:</p>
+    <div class="social-links">
+      <a class="social-btn"
+         href="https://xhslink.com/m/5V84SjeOkSA"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Xiao Hong Shu"
+         title="Xiao Hong Shu (小红书)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+          <text x="12" y="14.3" text-anchor="middle" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">小红书</text>
+        </svg>
+      </a>
+      <a class="social-btn"
+         href="https://www.instagram.com/terencemycare?gwpx=cmpnanVzanhyZTRz&amp;utm_source=qr"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram (@terencemycare)"
+         title="Instagram (@terencemycare)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="social-btn"
+         href="https://www.facebook.com/share/18ojuXeTSh/?mibextid=wwXIfr"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Facebook"
+         title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.7V21h3.3z"/>
+        </svg>
       </a>
     </div>
   </section>
@@ -376,7 +474,7 @@
    href="https://wa.me/60105500488?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20Caregiver%20Services."
    target="_blank"
    rel="noopener">
-  WhatsApp <span>+60105500488</span>
+  WhatsApp
 </a>
 
 <script type="module" src="/src/wakeup.ts"></script>
