@@ -50,22 +50,31 @@ async function startServer() {
   const distPath = __dirname.endsWith('dist') ? __dirname : path.resolve(__dirname, 'dist');
   const publicDir = isProd ? distPath : path.resolve(__dirname, 'public');
 
-  // Serve robots.txt, llms.txt, and sitemaps explicitly with proper Content-Type
+  // Serve robots.txt, llms.txt, and sitemaps explicitly with proper Content-Type and caching
+  const sendFileOptions = { cacheControl: false };
+  const setCrawlerCache = (res: express.Response) => {
+    res.set('Cache-Control', 'public, max-age=3600');
+  };
+
   app.get('/robots.txt', (req, res) => {
     const robotsPath = path.join(publicDir, 'robots.txt');
+    setCrawlerCache(res);
+    res.type('text/plain; charset=utf-8');
     if (fs.existsSync(robotsPath)) {
-      res.type('text/plain; charset=utf-8');
-      res.sendFile(robotsPath);
+      res.sendFile(robotsPath, sendFileOptions);
     } else {
-      res.type('text/plain; charset=utf-8').send('User-agent: *\nAllow: /\nSitemap: https://www.s9trip.com/sitemap-index.xml\n');
+      res.send(
+        'User-agent: *\nAllow: /\n\nSitemap: https://www.s9trip.com/sitemap-index.xml\nSitemap: https://www.s9trip.com/sitemap-pages.xml\nSitemap: https://www.s9trip.com/sitemap-articles.xml\n'
+      );
     }
   });
 
   app.get('/llms.txt', (req, res) => {
     const llmsPath = path.join(publicDir, 'llms.txt');
     if (fs.existsSync(llmsPath)) {
+      setCrawlerCache(res);
       res.type('text/plain; charset=utf-8');
-      res.sendFile(llmsPath);
+      res.sendFile(llmsPath, sendFileOptions);
     } else {
       res.status(404).send('Not Found');
     }
@@ -75,8 +84,9 @@ async function startServer() {
     app.get(sitemapRoute, (req, res) => {
       const filePath = path.join(publicDir, sitemapRoute.slice(1));
       if (fs.existsSync(filePath)) {
+        setCrawlerCache(res);
         res.type('application/xml; charset=utf-8');
-        res.sendFile(filePath);
+        res.sendFile(filePath, sendFileOptions);
       } else {
         res.status(404).send('Not Found');
       }
