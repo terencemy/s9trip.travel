@@ -1052,6 +1052,340 @@ footer{
   display: block;
 }
 
+/* ===== Slide Photo Album (Mobile-Friendly) ===== */
+.slide-album-intro {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+.slide-album {
+  position: relative;
+  outline: none;
+}
+
+.slide-album-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--navy-deep);
+  height: 460px;
+  touch-action: pan-y;
+  box-shadow: 0 12px 28px rgba(10, 29, 55, 0.16);
+}
+
+.slide-album-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.slide-album-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slide-album-bg {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: cover;
+  filter: blur(22px) brightness(0.42) saturate(0.92);
+  transform: scale(1.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.slide-album-open {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-album-open:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.slide-album-slide .album-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.slide-album-counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(8, 22, 43, 0.74);
+  color: var(--gold-soft);
+  border: 1px solid rgba(198, 162, 75, 0.38);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.slide-album-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 162, 75, 0.45);
+  background: rgba(10, 29, 55, 0.78);
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+  backdrop-filter: blur(6px);
+}
+
+.slide-album-nav:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.slide-album-nav:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.slide-album-nav.prev {
+  left: 12px;
+}
+
+.slide-album-nav.next {
+  right: 12px;
+}
+
+.slide-album-nav svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.slide-album-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 24px;
+}
+
+.slide-album-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.slide-album-hint {
+  font-size: 0.78rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.slide-album-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 4px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 162, 75, 0.5) transparent;
+}
+
+.slide-album-thumb {
+  position: relative;
+  flex: 0 0 68px;
+  height: 60px;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--navy-deep);
+  cursor: pointer;
+  opacity: 0.58;
+  scroll-snap-align: center;
+  transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.slide-album-thumb:hover {
+  opacity: 0.88;
+}
+
+.slide-album-thumb.is-active {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(10, 29, 55, 0.22);
+}
+
+.slide-album-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Slide Album Lightbox ===== */
+.slide-album-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  background: rgba(8, 22, 43, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.slide-album-lightbox[hidden] {
+  display: none;
+}
+
+.slide-lb-top {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.slide-lb-counter {
+  color: var(--gold-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-lb-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 162, 75, 0.45);
+  background: rgba(10, 29, 55, 0.82);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-lb-close:hover {
+  background: var(--navy);
+  color: var(--gold-soft);
+}
+
+.slide-lb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 10px;
+  touch-action: pan-y;
+}
+
+.slide-lb-img {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+}
+
+.slide-lb-caption {
+  margin: 8px 0 0;
+  color: #e5e7eb;
+  font-size: 0.92rem;
+  text-align: center;
+  max-width: 680px;
+}
+
+@media (max-width: 768px) {
+  .slide-album-viewport {
+    height: 360px;
+  }
+
+  .slide-album-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .slide-album-nav.prev {
+    left: 8px;
+  }
+
+  .slide-album-nav.next {
+    right: 8px;
+  }
+
+  .slide-album-hint {
+    display: none;
+  }
+
+  .slide-album-thumb {
+    flex: 0 0 60px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide-album-viewport {
+    height: 320px;
+  }
+}
+
 </style>
 
 <script async src="https://js.stripe.com/v3/buy-button.js"></script>
@@ -1249,32 +1583,316 @@ footer{
   </p>
 </section>
 
-<section class="album">
-  <h2>旅游瞬间</h2>
-  <p>一瞥世界各地真实的旅程、真实的人和真实的经历。</p>
+<section id="photo-album" class="slide-album-section" aria-labelledby="slide-album-heading">
+  <h2 id="slide-album-heading">旅游瞬间</h2>
+  <p class="slide-album-intro">旅游展现场、实地带团与在世界各地记录的真实旅程和人物故事。</p>
 
-  <div class="album-grid">
-    <div class="album-item"><img src="/assets/images/17012026.jpeg" loading="lazy" alt="我最好的合作伙伴"></div>
-    <div class="album-item"><img src="/assets/images/TG26CKT0112C_1.jpeg" loading="lazy" alt="双子塔"></div>
-    <div class="album-item"><img src="/assets/images/TG26CKT0112C_2.jpeg" loading="lazy" alt="布城清真寺湖边"></div>
-    <div class="album-item"><img src="/assets/images/22122025_9.jpeg" loading="lazy" alt="马来婚礼时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_1.jpeg" loading="lazy" alt="黑风洞体验"></div>
-    <div class="album-item"><img src="/assets/images/22122025_3.jpeg" loading="lazy" alt="布城旅游时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_4.jpeg" loading="lazy" alt="马来西亚的可爱夫妇"></div>
-    <div class="album-item"><img src="/assets/images/22122025_5.jpeg" loading="lazy" alt="铁娘子旅游时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_6.jpeg" loading="lazy" alt="快乐旅游时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_7.jpeg" loading="lazy" alt="瓜拉雪兰莪快乐时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_8.jpeg" loading="lazy" alt="永远快乐的旅游时刻"></div>
-    <div class="album-item"><img src="/assets/images/22122025_2.jpeg" loading="lazy" alt="永远快乐的旅游时刻"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_1.jpeg" loading="lazy" alt="镇国寺"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_2.jpeg" loading="lazy" alt="圣若瑟大教堂"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_3.jpeg" loading="lazy" alt="下龙湾"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_4.jpeg" loading="lazy" alt="乘船游览"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_5.jpeg" loading="lazy" alt="欣赏石灰岩喀斯特的壮丽景色"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_6.jpeg" loading="lazy" alt="美丽的翡翠水域"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_7.jpeg" loading="lazy" alt="豪华游轮"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_8.jpeg" loading="lazy" alt="越中边界"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_9.jpeg" loading="lazy" alt="沙巴街景"></div>
+  <div class="slide-album" data-album tabindex="0" aria-roledescription="carousel" aria-label="旅游瞬间相册">
+    <div class="slide-album-viewport" data-album-viewport>
+      <div class="slide-album-counter" data-album-counter aria-live="polite">1 / 31</div>
+
+      <button class="slide-album-nav prev" type="button" data-album-prev aria-label="上一张照片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <div class="slide-album-track" data-album-track>
+        <div class="slide-album-slide" data-album-slide data-caption="商场旅游展现场为旅客提供面对面行程咨询">
+          <img class="slide-album-bg" src="/assets/aistudio/GD001_486dcaca.jpeg" alt="" aria-hidden="true" loading="eager">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 1 张照片">
+            <img class="album-img" src="/assets/aistudio/GD001_486dcaca.jpeg" alt="商场旅游展现场为旅客提供面对面行程咨询" loading="eager">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Golden Destinations 展位讲解邮轮与度假路线">
+          <img class="slide-album-bg" src="/assets/aistudio/GD002_0ce56270.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 2 张照片">
+            <img class="album-img" src="/assets/aistudio/GD002_0ce56270.jpeg" alt="Golden Destinations 展位讲解邮轮与度假路线" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="旅游展现场协助客户规划本地与出境行程">
+          <img class="slide-album-bg" src="/assets/aistudio/GD003_b225787c.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 3 张照片">
+            <img class="album-img" src="/assets/aistudio/GD003_b225787c.jpeg" alt="旅游展现场协助客户规划本地与出境行程" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="与团队在迪士尼探险号邮轮展区合影">
+          <img class="slide-album-bg" src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 4 张照片">
+            <img class="album-img" src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="与团队在迪士尼探险号邮轮展区合影" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="旅游展现场与旅客家庭的温馨合影">
+          <img class="slide-album-bg" src="/assets/aistudio/GD005_6401a948.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 5 张照片">
+            <img class="album-img" src="/assets/aistudio/GD005_6401a948.jpeg" alt="旅游展现场与旅客家庭的温馨合影" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="新加坡新达城会展中心旅游展现场">
+          <img class="slide-album-bg" src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 6 张照片">
+            <img class="album-img" src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="新加坡新达城会展中心旅游展现场" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="旅游展前线团队伙伴合影">
+          <img class="slide-album-bg" src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 7 张照片">
+            <img class="album-img" src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="旅游展前线团队伙伴合影" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="在新加坡与旅游同业伙伴交流合影">
+          <img class="slide-album-bg" src="/assets/aistudio/SQ002_99427b51.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 8 张照片">
+            <img class="album-img" src="/assets/aistudio/SQ002_99427b51.jpeg" alt="在新加坡与旅游同业伙伴交流合影" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="舒适的旅游巴士车厢环境，随时出发">
+          <img class="slide-album-bg" src="/assets/aistudio/ANA001_b0591880.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 9 张照片">
+            <img class="album-img" src="/assets/aistudio/ANA001_b0591880.jpeg" alt="舒适的旅游巴士车厢环境" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="吉隆坡国际机场（KLIA）国际抵达厅接机执勤中">
+          <img class="slide-album-bg" src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 10 张照片">
+            <img class="album-img" src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="持牌导游 Terence 在吉隆坡国际机场抵达厅执勤" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="我最好的合作伙伴">
+          <img class="slide-album-bg" src="/assets/images/17012026.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 11 张照片">
+            <img class="album-img" src="/assets/images/17012026.jpeg" alt="我最好的合作伙伴" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="双子塔">
+          <img class="slide-album-bg" src="/assets/images/TG26CKT0112C_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 12 张照片">
+            <img class="album-img" src="/assets/images/TG26CKT0112C_1.jpeg" alt="双子塔" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="布城清真寺湖边">
+          <img class="slide-album-bg" src="/assets/images/TG26CKT0112C_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 13 张照片">
+            <img class="album-img" src="/assets/images/TG26CKT0112C_2.jpeg" alt="布城清真寺湖边" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="马来婚礼时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_9.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 14 张照片">
+            <img class="album-img" src="/assets/images/22122025_9.jpeg" alt="马来婚礼时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="黑风洞体验">
+          <img class="slide-album-bg" src="/assets/images/22122025_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 15 张照片">
+            <img class="album-img" src="/assets/images/22122025_1.jpeg" alt="黑风洞体验" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="布城旅游时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_3.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 16 张照片">
+            <img class="album-img" src="/assets/images/22122025_3.jpeg" alt="布城旅游时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="马来西亚的可爱夫妇">
+          <img class="slide-album-bg" src="/assets/images/22122025_4.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 17 张照片">
+            <img class="album-img" src="/assets/images/22122025_4.jpeg" alt="马来西亚的可爱夫妇" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="铁娘子旅游时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_5.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 18 张照片">
+            <img class="album-img" src="/assets/images/22122025_5.jpeg" alt="铁娘子旅游时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="快乐旅游时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_6.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 19 张照片">
+            <img class="album-img" src="/assets/images/22122025_6.jpeg" alt="快乐旅游时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="瓜拉雪兰莪快乐时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_7.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 20 张照片">
+            <img class="album-img" src="/assets/images/22122025_7.jpeg" alt="瓜拉雪兰莪快乐时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="永远快乐的旅游时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_8.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 21 张照片">
+            <img class="album-img" src="/assets/images/22122025_8.jpeg" alt="永远快乐的旅游时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="永远快乐的旅游时刻">
+          <img class="slide-album-bg" src="/assets/images/22122025_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 22 张照片">
+            <img class="album-img" src="/assets/images/22122025_2.jpeg" alt="永远快乐的旅游时刻" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="镇国寺">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 23 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="镇国寺" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="圣若瑟大教堂">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 24 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="圣若瑟大教堂" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="下龙湾">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 25 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="下龙湾" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="乘船游览">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 26 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="乘船游览" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="欣赏石灰岩喀斯特的壮丽景色">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 27 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="欣赏石灰岩喀斯特的壮丽景色" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="美丽的翡翠水域">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 28 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="美丽的翡翠水域" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="豪华游轮">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 29 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="豪华游轮" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="越中边界">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 30 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="越中边界" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="沙巴街景">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="放大查看第 31 张照片">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="沙巴街景" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+      <button class="slide-album-nav next" type="button" data-album-next aria-label="下一张照片">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="slide-album-caption-bar">
+      <p class="slide-album-caption" data-album-caption>商场旅游展现场为旅客提供面对面行程咨询</p>
+      <span class="slide-album-hint">滑动或点击照片放大查看</span>
+    </div>
+
+    <div class="slide-album-thumbs" role="tablist" aria-label="相册缩略图">
+      <button class="slide-album-thumb is-active" type="button" role="tab" aria-selected="true" aria-label="查看第 1 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD001_486dcaca.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 2 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD002_0ce56270.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 3 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD003_b225787c.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 4 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 5 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD005_6401a948.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 6 张照片" data-album-thumb>
+        <img src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 7 张照片" data-album-thumb>
+        <img src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 8 张照片" data-album-thumb>
+        <img src="/assets/aistudio/SQ002_99427b51.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 9 张照片" data-album-thumb>
+        <img src="/assets/aistudio/ANA001_b0591880.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 10 张照片" data-album-thumb>
+        <img src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 11 张照片" data-album-thumb>
+        <img src="/assets/images/17012026.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 12 张照片" data-album-thumb>
+        <img src="/assets/images/TG26CKT0112C_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 13 张照片" data-album-thumb>
+        <img src="/assets/images/TG26CKT0112C_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 14 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_9.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 15 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 16 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_3.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 17 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_4.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 18 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_5.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 19 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_6.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 20 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_7.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 21 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_8.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 22 张照片" data-album-thumb>
+        <img src="/assets/images/22122025_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 23 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 24 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 25 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 26 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 27 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 28 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 29 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 30 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="查看第 31 张照片" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="" loading="lazy">
+      </button>
+    </div>
   </div>
 </section>
 
@@ -1602,6 +2220,28 @@ Tawk_API.lang = 'zh'; // Explicitly set language to avoid internal localization 
   s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
+<div class="slide-album-lightbox" data-album-lightbox hidden role="dialog" aria-modal="true" aria-label="照片大图预览">
+  <div class="slide-lb-top">
+    <span class="slide-lb-counter" data-lb-counter>1 / 31</span>
+    <button class="slide-lb-close" type="button" data-lb-close aria-label="关闭预览">&times;</button>
+  </div>
+  <div class="slide-lb-stage" data-lb-stage>
+    <button class="slide-album-nav prev" type="button" data-lb-prev aria-label="上一张照片">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <img class="slide-lb-img" data-lb-img src="" alt="">
+    <button class="slide-album-nav next" type="button" data-lb-next aria-label="下一张照片">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+  <p class="slide-lb-caption" data-lb-caption></p>
+</div>
+
+<script type="module" src="/src/photoAlbum.ts"></script>
 <script type="module" src="/src/wakeup.ts"></script>
 </body>
 </html>

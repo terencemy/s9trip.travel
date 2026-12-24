@@ -1020,6 +1020,338 @@ footer{
   display: block;
 }
 
+/* ===== Slide Photo Album (Mobile-Friendly) ===== */
+.slide-album-intro {
+  margin: 0 0 1rem;
+  color: #4b5563;
+  font-size: 0.95rem;
+  max-width: 680px;
+}
+
+.slide-album {
+  position: relative;
+  outline: none;
+}
+
+.slide-album-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--navy-deep);
+  height: 460px;
+  touch-action: pan-y;
+  box-shadow: 0 12px 28px rgba(10, 29, 55, 0.16);
+}
+
+.slide-album-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.slide-album-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slide-album-bg {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: cover;
+  filter: blur(22px) brightness(0.42) saturate(0.92);
+  transform: scale(1.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.slide-album-open {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-album-open:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.slide-album-slide .album-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.slide-album-counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(8, 22, 43, 0.74);
+  color: var(--gold-soft);
+  border: 1px solid rgba(198, 162, 75, 0.38);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.slide-album-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 162, 75, 0.45);
+  background: rgba(10, 29, 55, 0.78);
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+  backdrop-filter: blur(6px);
+}
+
+.slide-album-nav:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.slide-album-nav:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.slide-album-nav.prev {
+  left: 12px;
+}
+
+.slide-album-nav.next {
+  right: 12px;
+}
+
+.slide-album-nav svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.slide-album-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 24px;
+}
+
+.slide-album-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.slide-album-hint {
+  font-size: 0.78rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.slide-album-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 4px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 162, 75, 0.5) transparent;
+}
+
+.slide-album-thumb {
+  position: relative;
+  flex: 0 0 68px;
+  height: 60px;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--navy-deep);
+  cursor: pointer;
+  opacity: 0.58;
+  scroll-snap-align: center;
+  transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.slide-album-thumb:hover {
+  opacity: 0.88;
+}
+
+.slide-album-thumb.is-active {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(10, 29, 55, 0.22);
+}
+
+.slide-album-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Slide Album Lightbox ===== */
+.slide-album-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  background: rgba(8, 22, 43, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.slide-album-lightbox[hidden] {
+  display: none;
+}
+
+.slide-lb-top {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.slide-lb-counter {
+  color: var(--gold-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-lb-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 162, 75, 0.45);
+  background: rgba(10, 29, 55, 0.82);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-lb-close:hover {
+  background: var(--navy);
+  color: var(--gold-soft);
+}
+
+.slide-lb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 10px;
+  touch-action: pan-y;
+}
+
+.slide-lb-img {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+}
+
+.slide-lb-caption {
+  margin: 8px 0 0;
+  color: #e5e7eb;
+  font-size: 0.92rem;
+  text-align: center;
+  max-width: 680px;
+}
+
+@media (max-width: 768px) {
+  .slide-album-viewport {
+    height: 360px;
+  }
+
+  .slide-album-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .slide-album-nav.prev {
+    left: 8px;
+  }
+
+  .slide-album-nav.next {
+    right: 8px;
+  }
+
+  .slide-album-hint {
+    display: none;
+  }
+
+  .slide-album-thumb {
+    flex: 0 0 60px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide-album-viewport {
+    height: 320px;
+  }
+}
+
 </style>
 
 <script async src="https://js.stripe.com/v3/buy-button.js"></script>
@@ -1218,32 +1550,316 @@ footer{
   </p>
 </section>
 
-<section class="album">
-  <h2>Travel Moments</h2>
-  <p>A glimpse of real journeys, real people, and real experiences across the world.</p>
+<section id="photo-album" class="slide-album-section" aria-labelledby="slide-album-heading">
+  <h2 id="slide-album-heading">Travel Moments</h2>
+  <p class="slide-album-intro">A glimpse of real journeys, travel fairs, on-ground guiding, and experiences across Malaysia, Singapore, and beyond.</p>
 
-  <div class="album-grid">
-    <div class="album-item"><img src="/assets/images/17012026.jpeg" loading="lazy" alt="My Best Co-Partner"></div>
-    <div class="album-item"><img src="/assets/images/TG26CKT0112C_1.jpeg" loading="lazy" alt="Petronas Twin Tower"></div>
-    <div class="album-item"><img src="/assets/images/TG26CKT0112C_2.jpeg" loading="lazy" alt="Putrajaya Mosque Lake Side"></div>
-    <div class="album-item"><img src="/assets/images/22122025_9.jpeg" loading="lazy" alt="Malay Wedding Moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_1.jpeg" loading="lazy" alt="Batu Caves experience"></div>
-    <div class="album-item"><img src="/assets/images/22122025_3.jpeg" loading="lazy" alt="Putrajaya travel moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_4.jpeg" loading="lazy" alt="Lovely couple in Malaysia"></div>
-    <div class="album-item"><img src="/assets/images/22122025_5.jpeg" loading="lazy" alt="The Iron Lady travel moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_6.jpeg" loading="lazy" alt="Happy travel moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_7.jpeg" loading="lazy" alt="Kuala Selangor happy moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_8.jpeg" loading="lazy" alt="Always be happy travel moment"></div>
-    <div class="album-item"><img src="/assets/images/22122025_2.jpeg" loading="lazy" alt="Always be happy travel moment"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_1.jpeg" loading="lazy" alt="Tran Quoc Pagoda"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_2.jpeg" loading="lazy" alt="St Joseph Cathedral"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_3.jpeg" loading="lazy" alt="Halong Bay"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_4.jpeg" loading="lazy" alt="Boat Ride"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_5.jpeg" loading="lazy" alt="Enjoy The Stuning Scenery with limestone karsts"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_6.jpeg" loading="lazy" alt="Beautiful Emeral waters"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_7.jpeg" loading="lazy" alt="Luxury Cruise"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_8.jpeg" loading="lazy" alt="Vietnam-China Border"></div>
-    <div class="album-item"><img src="/assets/images/12VNSAPA1325SQ_9.jpeg" loading="lazy" alt="Sapa Street View"></div>
+  <div class="slide-album" data-album tabindex="0" aria-roledescription="carousel" aria-label="Travel Moments Photo Album">
+    <div class="slide-album-viewport" data-album-viewport>
+      <div class="slide-album-counter" data-album-counter aria-live="polite">1 / 31</div>
+
+      <button class="slide-album-nav prev" type="button" data-album-prev aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <div class="slide-album-track" data-album-track>
+        <div class="slide-album-slide" data-album-slide data-caption="Live travel consultation with clients at a mall roadshow">
+          <img class="slide-album-bg" src="/assets/aistudio/GD001_486dcaca.jpeg" alt="" aria-hidden="true" loading="eager">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 1">
+            <img class="album-img" src="/assets/aistudio/GD001_486dcaca.jpeg" alt="Travel consultation with clients at a mall roadshow booth" loading="eager">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Sharing cruise and holiday options at Golden Destinations roadshow">
+          <img class="slide-album-bg" src="/assets/aistudio/GD002_0ce56270.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 2">
+            <img class="album-img" src="/assets/aistudio/GD002_0ce56270.jpeg" alt="Reviewing cruise and holiday brochures with travellers" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Assisting clients with Malaysia and outbound travel plans">
+          <img class="slide-album-bg" src="/assets/aistudio/GD003_b225787c.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 3">
+            <img class="album-img" src="/assets/aistudio/GD003_b225787c.jpeg" alt="Assisting clients with travel plans at Golden Destinations booth" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="With the team under the Disney Adventure cruise showcase arch">
+          <img class="slide-album-bg" src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 4">
+            <img class="album-img" src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="Group photo under the Disney Adventure cruise line arch" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Warm family moments meeting travellers at the roadshow">
+          <img class="slide-album-bg" src="/assets/aistudio/GD005_6401a948.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 5">
+            <img class="album-img" src="/assets/aistudio/GD005_6401a948.jpeg" alt="Smiling with a family and young child at the travel fair" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Suntec Singapore Convention &amp; Exhibition Centre travel fair">
+          <img class="slide-album-bg" src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 6">
+            <img class="album-img" src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="Suntec Singapore Convention and Exhibition Centre escalators" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Behind the scenes with fellow roadshow crew members">
+          <img class="slide-album-bg" src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 7">
+            <img class="album-img" src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="Selfie with fellow travel fair crew members" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Connecting with regional tourism peers in Singapore">
+          <img class="slide-album-bg" src="/assets/aistudio/SQ002_99427b51.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 8">
+            <img class="album-img" src="/assets/aistudio/SQ002_99427b51.jpeg" alt="Group selfie with tourism colleagues in Singapore" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Inside a comfortable tour coach ready for group journeys">
+          <img class="slide-album-bg" src="/assets/aistudio/ANA001_b0591880.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 9">
+            <img class="album-img" src="/assets/aistudio/ANA001_b0591880.jpeg" alt="Interior of a tour coach with ambient lighting" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="On duty at Kuala Lumpur International Airport (KLIA) Arrivals">
+          <img class="slide-album-bg" src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 10">
+            <img class="album-img" src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="Terence Foong wearing licensed guide badge at KLIA arrivals" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="My Best Co-Partner">
+          <img class="slide-album-bg" src="/assets/images/17012026.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 11">
+            <img class="album-img" src="/assets/images/17012026.jpeg" alt="My Best Co-Partner" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Petronas Twin Towers">
+          <img class="slide-album-bg" src="/assets/images/TG26CKT0112C_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 12">
+            <img class="album-img" src="/assets/images/TG26CKT0112C_1.jpeg" alt="Petronas Twin Tower" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Putrajaya Mosque Lake Side">
+          <img class="slide-album-bg" src="/assets/images/TG26CKT0112C_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 13">
+            <img class="album-img" src="/assets/images/TG26CKT0112C_2.jpeg" alt="Putrajaya Mosque Lake Side" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Malay Wedding Moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_9.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 14">
+            <img class="album-img" src="/assets/images/22122025_9.jpeg" alt="Malay Wedding Moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Batu Caves experience">
+          <img class="slide-album-bg" src="/assets/images/22122025_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 15">
+            <img class="album-img" src="/assets/images/22122025_1.jpeg" alt="Batu Caves experience" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Putrajaya travel moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_3.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 16">
+            <img class="album-img" src="/assets/images/22122025_3.jpeg" alt="Putrajaya travel moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Lovely couple in Malaysia">
+          <img class="slide-album-bg" src="/assets/images/22122025_4.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 17">
+            <img class="album-img" src="/assets/images/22122025_4.jpeg" alt="Lovely couple in Malaysia" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="The Iron Lady travel moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_5.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 18">
+            <img class="album-img" src="/assets/images/22122025_5.jpeg" alt="The Iron Lady travel moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Happy travel moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_6.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 19">
+            <img class="album-img" src="/assets/images/22122025_6.jpeg" alt="Happy travel moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Kuala Selangor happy moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_7.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 20">
+            <img class="album-img" src="/assets/images/22122025_7.jpeg" alt="Kuala Selangor happy moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Always be happy travel moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_8.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 21">
+            <img class="album-img" src="/assets/images/22122025_8.jpeg" alt="Always be happy travel moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Always be happy travel moment">
+          <img class="slide-album-bg" src="/assets/images/22122025_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 22">
+            <img class="album-img" src="/assets/images/22122025_2.jpeg" alt="Always be happy travel moment" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Tran Quoc Pagoda">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 23">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="Tran Quoc Pagoda" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="St Joseph Cathedral">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 24">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="St Joseph Cathedral" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Halong Bay">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 25">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="Halong Bay" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Boat Ride">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 26">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="Boat Ride" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Enjoy the stunning scenery with limestone karsts">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 27">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="Enjoy the stunning scenery with limestone karsts" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Beautiful emerald waters">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 28">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="Beautiful emerald waters" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Luxury Cruise">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 29">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="Luxury Cruise" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Vietnam-China Border">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 30">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="Vietnam-China Border" loading="lazy">
+          </button>
+        </div>
+        <div class="slide-album-slide" data-album-slide data-caption="Sapa Street View">
+          <img class="slide-album-bg" src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <button class="slide-album-open" type="button" data-album-open aria-label="View full photo 31">
+            <img class="album-img" src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="Sapa Street View" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+      <button class="slide-album-nav next" type="button" data-album-next aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="slide-album-caption-bar">
+      <p class="slide-album-caption" data-album-caption>Live travel consultation with clients at a mall roadshow</p>
+      <span class="slide-album-hint">Swipe or tap photo to enlarge</span>
+    </div>
+
+    <div class="slide-album-thumbs" role="tablist" aria-label="Photo thumbnails">
+      <button class="slide-album-thumb is-active" type="button" role="tab" aria-selected="true" aria-label="Show photo 1" data-album-thumb>
+        <img src="/assets/aistudio/GD001_486dcaca.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 2" data-album-thumb>
+        <img src="/assets/aistudio/GD002_0ce56270.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 3" data-album-thumb>
+        <img src="/assets/aistudio/GD003_b225787c.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 4" data-album-thumb>
+        <img src="/assets/aistudio/GD004_d2472d2f.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 5" data-album-thumb>
+        <img src="/assets/aistudio/GD005_6401a948.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 6" data-album-thumb>
+        <img src="/assets/aistudio/SQ001_c290dedf.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 7" data-album-thumb>
+        <img src="/assets/aistudio/GD006_7d696c9b.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 8" data-album-thumb>
+        <img src="/assets/aistudio/SQ002_99427b51.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 9" data-album-thumb>
+        <img src="/assets/aistudio/ANA001_b0591880.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 10" data-album-thumb>
+        <img src="/assets/aistudio/ANA002_0f9f9095.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 11" data-album-thumb>
+        <img src="/assets/images/17012026.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 12" data-album-thumb>
+        <img src="/assets/images/TG26CKT0112C_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 13" data-album-thumb>
+        <img src="/assets/images/TG26CKT0112C_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 14" data-album-thumb>
+        <img src="/assets/images/22122025_9.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 15" data-album-thumb>
+        <img src="/assets/images/22122025_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 16" data-album-thumb>
+        <img src="/assets/images/22122025_3.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 17" data-album-thumb>
+        <img src="/assets/images/22122025_4.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 18" data-album-thumb>
+        <img src="/assets/images/22122025_5.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 19" data-album-thumb>
+        <img src="/assets/images/22122025_6.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 20" data-album-thumb>
+        <img src="/assets/images/22122025_7.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 21" data-album-thumb>
+        <img src="/assets/images/22122025_8.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 22" data-album-thumb>
+        <img src="/assets/images/22122025_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 23" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_1.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 24" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_2.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 25" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_3.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 26" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_4.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 27" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_5.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 28" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_6.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 29" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_7.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 30" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_8.jpeg" alt="" loading="lazy">
+      </button>
+      <button class="slide-album-thumb" type="button" role="tab" aria-selected="false" aria-label="Show photo 31" data-album-thumb>
+        <img src="/assets/images/12VNSAPA1325SQ_9.jpeg" alt="" loading="lazy">
+      </button>
+    </div>
   </div>
 </section>
 
@@ -1576,6 +2192,28 @@ document.addEventListener('keydown', e=>{
 });
 </script>
 
+<div class="slide-album-lightbox" data-album-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+  <div class="slide-lb-top">
+    <span class="slide-lb-counter" data-lb-counter>1 / 31</span>
+    <button class="slide-lb-close" type="button" data-lb-close aria-label="Close photo preview">&times;</button>
+  </div>
+  <div class="slide-lb-stage" data-lb-stage>
+    <button class="slide-album-nav prev" type="button" data-lb-prev aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <img class="slide-lb-img" data-lb-img src="" alt="">
+    <button class="slide-album-nav next" type="button" data-lb-next aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+  <p class="slide-lb-caption" data-lb-caption></p>
+</div>
+
+<script type="module" src="/src/photoAlbum.ts"></script>
 <script type="module" src="/src/wakeup.ts"></script>
 
 </body>
